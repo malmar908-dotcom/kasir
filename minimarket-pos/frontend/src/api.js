@@ -15,7 +15,8 @@ export function setAuth(auth) {
 
 export async function api(path, { method = "GET", body } = {}) {
   const auth = getAuth();
-  const res = await fetch(`/api${path}`, {
+ const BASE_URL = import.meta.env.VITE_API_URL || "";
+const res = await fetch(`${BASE_URL}/api${path}`, {
     method,
     headers: {
       "Content-Type": "application/json",
