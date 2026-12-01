@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Semua uang disimpan sebagai Int (Rupiah, tanpa desimal)
+
+model User {
+  id           Int           @id @default(autoincrement())
+  nama         String
+  username     String        @unique
+  password     String
+  role         String        @default("kasir") // "admin" | "kasir" | "owner"
+  createdAt    DateTime      @default(now())
+  transactions Transaction[]
+  expenses     Expense[]
+}
+
+// Pengeluaran operasional (gaji, listrik, sewa, dll).
+// Modal barang TIDAK dicatat di sini, karena sudah dihitung otomatis lewat hargaBeli.
+model Expense {
+  id         Int      @id @default(autoincrement())
+  tanggal    DateTime @default(now())
+  kategori   String
+  keterangan String
+  jumlah     Int
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
+  createdAt  DateTime @default(now())
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  nama     String    @unique
+  products Product[]
+}
+
+model Product {
+  id         Int               @id @default(autoincrement())
+  barcode    String            @unique
+  nama       String
+  categoryId Int?
+  category   Category?         @relation(fields: [categoryId], references: [id])
+  hargaBeli  Int               @default(0)
+  hargaJual  Int
+  stok       Int               @default(0)
+  aktif      Boolean           @default(true)
+  createdAt  DateTime          @default(now())
+  items      TransactionItem[]
+}
+
+model Transaction {
+  id        Int               @id @default(autoincrement())
+  kode      String            @unique
+  userId    Int
+  user      User              @relation(fields: [userId], references: [id])
+  total     Int
+  bayar     Int
+  kembalian Int
+  createdAt DateTime          @default(now())
+  items     TransactionItem[]
+}
+
+model TransactionItem {
+  id            Int         @id @default(autoincrement())
+  transactionId Int
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+  productId     Int
+  product       Product     @relation(fields: [productId], references: [id])
+  namaProduk    String // snapshot nama saat transaksi
+  qty           Int
+  hargaSatuan   Int // snapshot harga jual saat transaksi
+  hargaBeli     Int         @default(0) // snapshot harga beli (modal) saat transaksi
+  subtotal      Int
+}

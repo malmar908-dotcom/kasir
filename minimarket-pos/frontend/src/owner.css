@@ -1,0 +1,19 @@
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.filters label { margin: 0; }
+.filters .presets { display: flex; gap: 6px; }
+
+.stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stats4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat span { color: #6b7280; font-size: 0.9rem; }
+.stat small { display: block; margin-top: 2px; color: #6b7280; }
+
+.pos { color: #16a34a; }
+.neg { color: #dc2626; }
+tr.low td { background: #fef2f2; }
+tr.habis td { background: #fee2e2; font-weight: 600; }
+
+.scroll { max-height: 420px; overflow: auto; }
+
+@media (max-width: 800px) {
+  .stats3, .stats4 { grid-template-columns: 1fr 1fr; }
+}
