@@ -15,7 +15,7 @@ export function setAuth(auth) {
 
 export async function api(path, { method = "GET", body } = {}) {
   const auth = getAuth();
- const BASE_URL = import.meta.env.VITE_API_URL || "";
+const BASE_URL = "https://kasir-production-bedc6222.up.railway.app";
 const res = await fetch(`${BASE_URL}/api${path}`, {
     method,
     headers: {
